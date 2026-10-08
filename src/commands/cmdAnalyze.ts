@@ -168,7 +168,7 @@ async function phasePSMAnalysis(
   const { url: rpUrl } = registerPage;
   const harFile = path.join(
     dataName,
-    encodeUrlAsFilenameHash(registerPage.url) + ".har.zip"
+    encodeUrlAsFilenameHash(registerPage.simpleUrl) + ".har.zip"
   );
   let result: PSMAnalysisResult = {};
 

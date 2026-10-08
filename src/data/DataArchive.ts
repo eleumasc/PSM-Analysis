@@ -187,12 +187,14 @@ export default class DataArchive {
       name: siteName,
       rank: siteRank,
       register_page_id: rpId,
-      url: rpUrl,
+      simple_url,
+      url,
     } = row as {
       data: string;
       name: string;
       rank: number;
       register_page_id: number | null;
+      simple_url: string | null;
       url: string | null;
     };
 
@@ -200,7 +202,13 @@ export default class DataArchive {
 
     const site: Site = { id: siteId, name: siteName, rank: siteRank };
     const registerPage: RegisterPage | null =
-      rpId !== null ? { id: rpId, url: rpUrl! } : null;
+      rpId !== null
+        ? RegisterPageConstructor({
+            id: rpId,
+            simple_url: simple_url!,
+            url: url!,
+          })
+        : null;
 
     return { result, site, registerPage };
   }
@@ -287,8 +295,9 @@ export default class DataArchive {
       return null;
     }
 
-    const { data, url: rpUrl } = row as {
+    const { data, simple_url, url } = row as {
       data: string;
+      simple_url: string;
       url: string;
     };
 
@@ -337,7 +346,11 @@ export default class DataArchive {
       };
     }
 
-    const registerPage: RegisterPage = { id: rpId, url: rpUrl };
+    const registerPage: RegisterPage = RegisterPageConstructor({
+      id: rpId,
+      simple_url,
+      url,
+    });
 
     return { result, registerPage };
   }
