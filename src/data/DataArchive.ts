@@ -36,8 +36,9 @@ CREATE TABLE IF NOT EXISTS register_page_detection_results (
 );
 CREATE TABLE IF NOT EXISTS register_pages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  simple_url TEXT NOT NULL,
   url TEXT NOT NULL,
-  UNIQUE (url)
+  UNIQUE (simple_url)
 );
 CREATE TABLE IF NOT EXISTS psm_analysis_results (
   register_page_id INTEGER PRIMARY KEY,
@@ -127,23 +128,22 @@ export default class DataArchive {
       const { value: r } = searchCompletion;
       rpUrl = r.rpUrl;
     }
-    if (rpUrl) {
-      rpUrl = toSimplifiedURL(rpUrl).toString();
-    }
 
     const { db } = this;
     db.transaction(() => {
       let rpId: number | null = null;
       if (rpUrl) {
+        const rpSimpleUrl = toSimplifiedURL(rpUrl).toString();
+
         const stmtInsertRegisterPage = db.prepare(
-          "INSERT OR IGNORE INTO register_pages (url) VALUES (?)",
+          "INSERT OR IGNORE INTO register_pages (simple_url, url) VALUES (?, ?)",
         );
-        stmtInsertRegisterPage.run([rpUrl]);
+        stmtInsertRegisterPage.run([rpSimpleUrl, rpUrl]);
 
         const stmtSelectRegisterPage = db.prepare(
-          "SELECT * FROM register_pages WHERE url = ?",
+          "SELECT * FROM register_pages WHERE simple_url = ?",
         );
-        rpId = (stmtSelectRegisterPage.get([rpUrl]) as { id: number }).id;
+        rpId = (stmtSelectRegisterPage.get([rpSimpleUrl]) as { id: number }).id;
       }
 
       const stmtInsertRegisterPageDetectionResult = db.prepare(
