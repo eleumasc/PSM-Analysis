@@ -64,7 +64,7 @@ A redacted database can be used solely to replicate data processing (`measure` c
 
 ## Data
 
-The database from our first large-scale analysis (April 2025) is available [here](https://drive.google.com/file/d/1Krj4uZb44CinSCSq2SLUcF_JhokZ_BfC/view?usp=sharing). Note that the database has been redacted, so it can only be used to replicate the data processing step (`measure` command) using the public password dataset provided in this repository (i.e., the `first-dataset-pub.json` file located in the `misc` directory).
+The redacted database from our first large-scale analysis (April 2025) is available on [Zenodo](https://zenodo.org/records/25421924). To reproduce the data processing step, save the accompanying public password dataset as `dataset.json` in the project root, then run `npm run start -- measure 3 --db-filepath psm-analysis-50k-redacted.sqlite`.
 
 ## Support
 
