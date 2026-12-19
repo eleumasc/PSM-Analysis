@@ -8,3 +8,4 @@ build/
 /temp/
 __pycache__
 pwddataset.json
+pwddataset-public.json
